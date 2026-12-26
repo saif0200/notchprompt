@@ -6,6 +6,9 @@
 
 Native macOS notch-adjacent teleprompter for presentations and recordings.
 
+On Windows, see the [Windows port](windows/README.md) for build instructions
+and keyboard shortcuts. The instructions below cover macOS.
+
 ## Quick Demo
 
 > Demo assets below are placeholders. Replace with real captures before public
