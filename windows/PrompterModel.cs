@@ -2,6 +2,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace NotchPromptWin;
 
@@ -29,6 +30,7 @@ public sealed class PrompterModel : INotifyPropertyChanged
     public event EventHandler<double>? JumpBackRequested;
 
     public string Script { get => _script; set => Set(ref _script, value); }
+    [JsonIgnore]
     public bool IsRunning { get => _isRunning; set => Set(ref _isRunning, value); }
     public bool IsOverlayVisible { get => _isOverlayVisible; set => Set(ref _isOverlayVisible, value); }
     public bool PrivacyMode { get => _privacyMode; set => Set(ref _privacyMode, value); }

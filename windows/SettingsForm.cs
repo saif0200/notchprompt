@@ -53,7 +53,7 @@ public sealed class SettingsForm : Forms.Form
 
     private Forms.Control ScriptSection()
     {
-        var box = new Forms.GroupBox { Text = "Script", Dock = Forms.DockStyle.Top, Height = 330 };
+        var box = new Forms.GroupBox { Text = "Script", Dock = Forms.DockStyle.Top, Height = 285 };
         var panel = new Forms.TableLayoutPanel { Dock = Forms.DockStyle.Fill, RowCount = 2, ColumnCount = 1, Padding = new Forms.Padding(8) };
         box.Controls.Add(panel);
 
@@ -76,8 +76,14 @@ public sealed class SettingsForm : Forms.Form
 
     private Forms.Control SettingsSection()
     {
-        var box = new Forms.GroupBox { Text = "Playback / Appearance / Window", Dock = Forms.DockStyle.Top, Height = 245 };
-        var panel = new Forms.TableLayoutPanel { Dock = Forms.DockStyle.Fill, ColumnCount = 3, RowCount = 8, Padding = new Forms.Padding(8) };
+        var box = new Forms.GroupBox
+        {
+            Text = "Playback / Appearance / Window",
+            Dock = Forms.DockStyle.Top,
+            AutoSize = true,
+            AutoSizeMode = Forms.AutoSizeMode.GrowAndShrink
+        };
+        var panel = new Forms.TableLayoutPanel { Dock = Forms.DockStyle.Top, AutoSize = true, ColumnCount = 3, RowCount = 8, Padding = new Forms.Padding(8) };
         panel.ColumnStyles.Add(new Forms.ColumnStyle(Forms.SizeType.Absolute, 150));
         panel.ColumnStyles.Add(new Forms.ColumnStyle(Forms.SizeType.Percent, 100));
         panel.ColumnStyles.Add(new Forms.ColumnStyle(Forms.SizeType.Absolute, 70));
@@ -98,7 +104,12 @@ public sealed class SettingsForm : Forms.Form
     {
         panel.Controls.Add(new Forms.Label { Text = label, Dock = Forms.DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, row);
         var value = new Forms.Label { Text = get().ToString(), Dock = Forms.DockStyle.Fill, TextAlign = ContentAlignment.MiddleRight };
-        var slider = new Forms.TrackBar { Minimum = min, Maximum = max, TickFrequency = Math.Max(1, (max - min) / 10), Value = get(), Dock = Forms.DockStyle.Fill };
+        var slider = new Forms.TrackBar
+        {
+            Minimum = min, Maximum = max, Value = get(),
+            AutoSize = false, Height = 24, TickStyle = Forms.TickStyle.None,
+            Dock = Forms.DockStyle.Fill
+        };
         slider.ValueChanged += (_, _) =>
         {
             value.Text = slider.Value.ToString();

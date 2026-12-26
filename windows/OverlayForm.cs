@@ -40,7 +40,6 @@ public sealed class OverlayForm : Forms.Form
 
         BuildUi();
         Reposition();
-        ApplyPrivacyMode();
 
         _tick.Tick += (_, _) => Tick();
         _tick.Start();
@@ -75,6 +74,12 @@ public sealed class OverlayForm : Forms.Form
         Visible = _model.IsOverlayVisible;
     }
 
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        ApplyPrivacyMode();
+    }
+
     private void BuildUi()
     {
         _toolbar.Dock = Forms.DockStyle.None;
@@ -88,17 +93,17 @@ public sealed class OverlayForm : Forms.Form
         {
             Dock = Forms.DockStyle.Fill,
             Height = 38,
-            Padding = new Forms.Padding(12, 6, 0, 0),
+            Padding = new Forms.Padding(8, 6, 0, 0),
             BackColor = Color.Black,
             WrapContents = false
         };
-        toolbar.Controls.Add(Button("Start", 62, () => _model.ToggleRunning()));
-        toolbar.Controls.Add(Button("Back 5s", 72, () => _model.JumpBack(TimeSpan.FromSeconds(5))));
-        toolbar.Controls.Add(Button("Reset", 62, () => _model.Reset()));
-        toolbar.Controls.Add(Button("Slower", 66, () => _model.AdjustSpeed(-5)));
-        toolbar.Controls.Add(Button("Faster", 66, () => _model.AdjustSpeed(5)));
-        toolbar.Controls.Add(Button("Edit", 58, () => SettingsRequested?.Invoke(this, EventArgs.Empty)));
-        toolbar.Controls.Add(Button("Quit", 54, () => Forms.Application.Exit()));
+        toolbar.Controls.Add(Button("Start", () => _model.ToggleRunning()));
+        toolbar.Controls.Add(Button("Back 5s", () => _model.JumpBack(TimeSpan.FromSeconds(5))));
+        toolbar.Controls.Add(Button("Reset", () => _model.Reset()));
+        toolbar.Controls.Add(Button("Slower", () => _model.AdjustSpeed(-5)));
+        toolbar.Controls.Add(Button("Faster", () => _model.AdjustSpeed(5)));
+        toolbar.Controls.Add(Button("Edit", () => SettingsRequested?.Invoke(this, EventArgs.Empty)));
+        toolbar.Controls.Add(Button("Quit", () => Forms.Application.Exit()));
         _toolbar.Controls.Add(toolbar);
 
         _surface.Dock = Forms.DockStyle.None;
@@ -120,14 +125,15 @@ public sealed class OverlayForm : Forms.Form
         _surface.InvalidateTextLayout();
     }
 
-    private static Forms.Button Button(string text, int width, Action action)
+    private static Forms.Button Button(string text, Action action)
     {
         var button = new Forms.Button
         {
             Text = text,
-            Width = width,
-            Height = 25,
-            Margin = new Forms.Padding(0, 0, 7, 0),
+            AutoSize = true,
+            AutoSizeMode = Forms.AutoSizeMode.GrowAndShrink,
+            MinimumSize = new Size(48, 25),
+            Margin = new Forms.Padding(0, 0, 5, 0),
             FlatStyle = Forms.FlatStyle.Flat,
             ForeColor = Color.White,
             BackColor = Color.FromArgb(35, 35, 35)
