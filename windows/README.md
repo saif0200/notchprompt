@@ -1,8 +1,6 @@
-# notchprompt-win
+# Notchprompt for Windows
 
-An unofficial Windows remake of [Notchprompt](https://github.com/saif0200/notchprompt): a lightweight teleprompter that stays near the top of your screen for presentations, recordings, and live demos.
-
-This project is not affiliated with or endorsed by the original Notchprompt project. It is a community Windows version inspired by Saif's macOS app.
+This community port of [Notchprompt](../README.md) runs in the Windows system tray and displays a script near the top of your screen for presentations, recordings, and live demos.
 
 ## Features
 
@@ -31,6 +29,8 @@ This project is not affiliated with or endorsed by the original Notchprompt proj
 
 Run `NotchPromptWin.exe`. The app opens a settings window and starts a top overlay.
 
+The app saves your script and preferences as plain text in `%APPDATA%\NotchPromptWin\settings.json`. Playback starts paused. Privacy mode requests capture exclusion for the overlay only. Test it with your recording software before presenting.
+
 - Paste or type your script in the settings window.
 - Click `Start` or press `F8` to begin.
 - Click `Reset` or press `F9` to return to the first line.
@@ -43,9 +43,10 @@ Requirements:
 - Windows
 - .NET 8 SDK with Windows Desktop support
 
-Build and publish:
+From the repository root, run the following in PowerShell:
 
 ```powershell
+cd .\windows
 dotnet restore .\NotchPromptWin.csproj --configfile .\NuGet.Config
 dotnet publish .\NotchPromptWin.csproj -c Release --no-restore -o .\dist\NotchPromptWin
 ```
